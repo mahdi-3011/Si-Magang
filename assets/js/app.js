@@ -29,7 +29,7 @@ const toast=m=>alert(m);
 function pubPage(){return `<div class="pub"><div class="hero"><img class="logo" src="assets/img/logo.png" alt="Logo" width="110"><h1>SIM-MAGANG</h1><p>Sistem Manajemen dan Monitoring Mahasiswa Magang / Praktik Industri</p>
 <a class="btn" href="#login">Login</a> <a class="btn o" href="#register">Registrasi</a></div>
 <div class="grid">${[['Absensi','Datang & pulang harian dengan status ketepatan waktu.'],['Log Aktivitas','Catat kegiatan harian dan pantau verifikasi pembimbing.'],['Monitoring','Dosen memantau kehadiran, log, dan jadwal kunjungan.'],['Penilaian & Laporan','Evaluasi pembimbing dan laporan siap cetak.']].map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('')}</div>
-<p class="demo-note">Ini prototipe front-end: data tersimpan di browser (<i>localStorage</i>), belum aman untuk produksi.</p></div>`}
+</div>`}
 function loginPage(){return `<div class="auth"><div class="card"><img class="logo" src="assets/img/logo.png" alt="Logo" width="84"><h2 style="text-align:center">Login</h2><form id="fl"><label>Email</label><input id="em" type="email" required><label>Password</label><input id="pw" type="password" required>
 <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="sp" style="width:auto"> Tampilkan password</label><div class="err" id="er"></div><p><button class="btn">Login</button> <a href="#register">Registrasi</a></p></form>
 <div class="demo"><b>Akun Demo</b> (hanya simulasi)${DEMO.map(a=>`<div class="dm"><div><b>${a[0]}</b><br>Email: <code>${a[1]}</code><br>Password: <code>${a[2]}</code></div><button type="button" class="btn sm o" data-fill="${a[1]}|${a[2]}">Pakai</button></div>`).join('')}</div>
@@ -42,7 +42,7 @@ ${r=='mhs'?`<label>NIM</label><input name="nim" required><label>Program studi</l
 
 // ---------- Shell ----------
 function shell(r){const m=MENU[me.role];return `<div id="shell"><nav id="side"><div class="lg"><img src="assets/img/logo.png" alt="Logo"></div><h3>SIM-MAGANG</h3><small>${ROLE[me.role]}</small><hr style="opacity:.2">${m.map(x=>`<a href="#${x[0]}" class="${x[0]==r?'on':''}">${x[1]}</a>`).join('')}<a href="#" id="lo">🚪 Keluar</a></nav>
-<div id="main"><div id="top"><button class="btn sm" id="ham">☰</button><img class="tb" src="assets/img/logo.png" alt=""><b class="sp">SIM-MAGANG</b><a href="#notif">🔔 ${db.notifs.filter(n=>n.uid==me.id&&!n.read).length}</a><span>${esc(me.name)}</span></div><div id="cont"><div class="demo-note">Mode prototipe — data hanya di browser ini.</div>${view(r)}</div></div></div>`}
+<div id="main"><div id="top"><button class="btn sm" id="ham">☰</button><img class="tb" src="assets/img/logo.png" alt=""><b class="sp">SIM-MAGANG</b><a href="#notif">🔔 ${db.notifs.filter(n=>n.uid==me.id&&!n.read).length}</a><span>${esc(me.name)}</span></div><div id="cont">${view(r)}</div></div></div>`}
 
 // ---------- Tampilan ----------
 function view(r){const f={dash,absen,log,izin,bimbingan,nilai,notif,laporan,mhs,verif}[r];return f?f():'<p>Halaman tidak ditemukan.</p>'}
